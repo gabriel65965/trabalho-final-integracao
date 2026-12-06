@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos e Estoque</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pedidos e Estoque</h1>
+    <ul id="servicos" aria-label="Estado dos serviços">
+      <li id="st-estoque">Estoque</li>
+      <li id="st-pedidos">Pedidos</li>
+      <li id="st-monitor">Monitor</li>
+      <li id="st-rabbitmq">RabbitMQ</li>
+    </ul>
+    <div class="conta"><span id="quem"></span><button type="button" id="abrir-conta">Conta</button><button type="button" id="sair">Sair</button></div>
+  </header>
+  <main id="area" hidden>
+    <section class="acoes">
+      <form id="form-pedido">
+        <h2>Fazer pedido</h2>
+        <label>Produto <select id="produto" required></select></label>
+        <label>Quantidade <input id="quantidade" type="number" min="1" max="1000000" step="1" value="2" required></label>
+        <button type="submit">Fazer pedido</button>
+        <button type="button" id="repetir" class="secundario" disabled>Repetir com a mesma chave</button>
+        <p class="retorno" id="retorno-pedido" role="status"></p>
+      </form>
+      <form id="form-produto" hidden>
+        <h2>Cadastrar produto</h2>
+        <label>Nome <input id="nome" maxlength="80" required></label>
+        <div class="dupla">
+          <label>Preço (R$) <input id="preco" inputmode="decimal" pattern="\d{1,7}([.,]\d{1,2})?" value="50,00" required></label>
+          <label>Saldo <input id="saldo" type="number" min="0" max="1000000" step="1" value="10" required></label>
+        </div>
+        <button type="submit" class="secundario">Cadastrar produto</button>
+        <p class="retorno" id="retorno-produto" role="status"></p>
+      </form>
+    </section>
+    <section>
+      <div class="titulo"><h2 id="titulo-monitor">Meus pedidos</h2><span>Recebido pelo RabbitMQ</span></div>
+      <p class="retorno" id="retorno-painel" role="status"></p>
+      <dl id="resumo"></dl>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th>Situação</th><th>Produto</th><th class="num">Qtd.</th><th>Detalhe</th><th>Pedido</th></tr></thead>
+          <tbody id="pedidos"></tbody>
+        </table>
+      </div>
+      <div class="titulo"><h2>Produtos em estoque</h2><span>Consultado por REST</span></div>
+      <p class="retorno" id="retorno-estoque" role="status"></p>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th>Produto</th><th class="num">Preço</th><th class="num">Saldo</th><th></th></tr></thead>
+          <tbody id="produtos"></tbody>
+        </table>
+      </div>
+      <div id="area-usuarios" hidden>
+        <div class="titulo"><h2>Aprovação de clientes</h2><button type="button" class="pequeno" id="ver-usuarios">Atualizar</button></div>
+        <p class="retorno" id="retorno-usuarios" role="status"></p>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Nome</th><th>E-mail</th><th>Situação</th><th>Cadastro</th><th>Decisão</th></tr></thead>
+            <tbody id="usuarios"></tbody>
+          </table>
+        </div>
+        <button type="button" class="pequeno" id="usuarios-anterior" hidden>Página anterior</button>
+        <button type="button" class="pequeno" id="usuarios-proxima" hidden>Próxima página</button>
+      </div>
+      <div id="area-auditoria" hidden>
+        <div class="titulo"><h2>Auditoria</h2><button type="button" class="pequeno" id="ver-auditoria">Atualizar</button></div>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Quando</th><th>Ação</th><th>Resultado</th><th>Usuário</th><th>Detalhe</th></tr></thead>
+            <tbody id="auditoria"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="conta" aria-labelledby="titulo-conta">
+    <h2 id="titulo-conta">Sua conta</h2>
+    <form id="form-senha">
+      <label>Senha atual <input id="senha-atual" type="password" maxlength="128" autocomplete="current-password" required></label>
+      <label>Nova senha, mínimo de 10 caracteres <input id="senha-nova" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+      <button type="submit">Trocar senha</button>
+    </form>
+    <p class="retorno" id="retorno-conta" role="alert"></p>
+    <button type="button" class="secundario" id="sair-todos">Sair de todos os aparelhos</button>
+    <form id="form-excluir" hidden>
+      <label>Para excluir a conta, digite a senha <input id="senha-excluir" type="password" maxlength="128" autocomplete="current-password" required></label>
+      <button type="submit" class="perigo">Excluir minha conta</button>
+    </form>
+    <button type="button" class="secundario" id="fechar-conta">Fechar</button>
+  </dialog>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

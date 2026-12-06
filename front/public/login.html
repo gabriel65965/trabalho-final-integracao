@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Pedidos e Estoque</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Pedidos e Estoque</h1></header>
+  <main class="entrada">
+    <form id="form-login">
+      <h2>Entrar</h2>
+      <label>E-mail <input id="email" type="email" maxlength="254" autocomplete="username" required></label>
+      <label>Senha <input id="senha" type="password" maxlength="128" autocomplete="current-password" required></label>
+      <label id="campo-codigo" hidden>Código do autenticador <input id="codigo" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code"></label>
+      <button type="submit">Entrar</button>
+      <p class="retorno" id="retorno-login" role="alert"></p>
+      <button type="button" class="secundario" id="abrir-cadastro">Criar uma conta</button>
+    </form>
+    <form id="form-cadastro" hidden>
+      <h2>Criar conta</h2>
+      <label>Nome <input id="c-nome" minlength="2" maxlength="80" autocomplete="name" required></label>
+      <label>E-mail <input id="c-email" type="email" maxlength="254" autocomplete="username" required></label>
+      <label>Senha, mínimo de 10 caracteres <input id="c-senha" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+      <button type="submit">Criar conta</button>
+      <p class="retorno" id="retorno-cadastro" role="alert"></p>
+      <button type="button" class="secundario" id="abrir-login">Já tenho conta</button>
+    </form>
+  </main>
+  <script src="api.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

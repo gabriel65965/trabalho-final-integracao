@@ -1,0 +1,69 @@
+# Cookies são guardados pelo REST Client depois do login.
+# Crie antes um administrador com: npm run admin
+# Preencha no seu computador e não salve senhas reais neste arquivo.
+@base = http://localhost:3003
+@email =
+@senha =
+@chave = 80f4f522-c401-4be7-83b6-9d92585bde59
+
+### Sem login: 401
+GET {{base}}/api/pedidos
+
+### Login
+POST {{base}}/api/login
+Origin: {{base}}
+Content-Type: application/json
+
+{"email":"{{email}}","senha":"{{senha}}"}
+
+### RF01 - Cadastrar produto (admin)
+# @name cadastro
+POST {{base}}/api/produtos
+Origin: {{base}}
+Content-Type: application/json
+
+{"nome":"Teclado da apresentação","precoCentavos":1250,"saldo":5}
+
+### RF02 - Catálogo
+GET {{base}}/api/produtos
+
+### RF03 - Saldo de um produto
+GET {{base}}/api/produtos/{{cadastro.response.body.$.id}}
+
+### RF04 e RF05 - Pedido com baixa. Repetir esta chamada não desconta de novo
+# @name pedido
+POST {{base}}/api/pedidos
+Origin: {{base}}
+Content-Type: application/json
+Idempotency-Key: {{chave}}
+
+{"produtoId":"{{cadastro.response.body.$.id}}","quantidade":2}
+
+### Estoque insuficiente: 409
+POST {{base}}/api/pedidos
+Origin: {{base}}
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"produtoId":"{{cadastro.response.body.$.id}}","quantidade":99}
+
+### CSRF: outra origem, 403
+POST {{base}}/api/pedidos
+Origin: http://site-malicioso.example
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"produtoId":"{{cadastro.response.body.$.id}}","quantidade":1}
+
+### IDOR: pedido inexistente ou de outra pessoa, 404
+GET {{base}}/api/pedidos/{{$guid}}
+
+### Monitor do pedido
+GET {{base}}/api/monitor/{{pedido.response.body.$.id}}
+
+### Sair
+POST {{base}}/api/logout
+Origin: {{base}}
+Content-Type: application/json
+
+{}

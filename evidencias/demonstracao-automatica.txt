@@ -1,0 +1,47 @@
+
+> estoque-eventos@1.0.0 demo
+> node scripts/demonstrar.js --automatico
+
+◇ injected env (4) from .env
+◇ injected env (0) from .env
+◇ injected env (0) from .env
+◇ injected env (0) from .env
+Servidor em execução: http://localhost:3000
+{"servico":"publicador","estado":"conectado"}
+{"metodo":"POST","caminho":"/produtos","status":201,"duracaoMs":912}
+◇ injected env (0) from .env
+◇ injected env (0) from .env
+◇ injected env (0) from .env
+{"fila":"fila.auditoria","estado":"escutando"}
+{"fila":"fila.vitrine","estado":"escutando"}
+{"fila":"fila.compras","estado":"escutando"}
+
+WORKER DE COMPRAS PARADO
+{"metodo":"POST","caminho":"/produtos/1/movimentar","status":200,"duracaoMs":423}
+{"metodo":"POST","caminho":"/produtos/1/movimentar","status":200,"duracaoMs":418}
+{"fila":"fila.vitrine","estado":"confirmado","eventoId":"ae92b279-6d0f-49b5-975d-859f81a22cf7"}
+{"fila":"fila.vitrine","estado":"confirmado","eventoId":"eb9ac3f2-1ea2-4bbf-b238-c1f9de509b72"}
+{"fila":"fila.auditoria","estado":"confirmado","eventoId":"ae92b279-6d0f-49b5-975d-859f81a22cf7"}
+{"fila":"fila.auditoria","estado":"confirmado","eventoId":"eb9ac3f2-1ea2-4bbf-b238-c1f9de509b72"}
+{"verificacao":"worker_parado","vendasHTTP":[200,200],"filaComprasReady":2,"alertasGravados":0,"produtoId":1}
+◇ injected env (0) from .env
+{"fila":"fila.compras","estado":"escutando"}
+{"servico":"compras","notificacao":"estoque_critico","eventoId":"ae92b279-6d0f-49b5-975d-859f81a22cf7","produtoId":1,"nomeProduto":"Demonstração RabbitMQ 2026-11-20T15:26:47.822Z","saldoAtual":4,"estoqueMinimo":5}
+{"fila":"fila.compras","estado":"confirmado","eventoId":"ae92b279-6d0f-49b5-975d-859f81a22cf7"}
+{"servico":"compras","notificacao":"estoque_critico","eventoId":"eb9ac3f2-1ea2-4bbf-b238-c1f9de509b72","produtoId":1,"nomeProduto":"Demonstração RabbitMQ 2026-11-20T15:26:47.822Z","saldoAtual":3,"estoqueMinimo":5}
+{"fila":"fila.compras","estado":"confirmado","eventoId":"eb9ac3f2-1ea2-4bbf-b238-c1f9de509b72"}
+{"verificacao":"worker_reiniciado","filaComprasReady":0,"alertasGravados":2,"produtoId":1}
+{"metodo":"POST","caminho":"/produtos/1/movimentar","status":200,"duracaoMs":293}
+{"servico":"compras","notificacao":"estoque_critico","eventoId":"1655a3b5-cb35-4e6a-8773-6fe6207557c2","produtoId":1,"nomeProduto":"Demonstração RabbitMQ 2026-11-20T15:26:47.822Z","saldoAtual":0,"estoqueMinimo":5}
+{"fila":"fila.compras","estado":"confirmado","eventoId":"1655a3b5-cb35-4e6a-8773-6fe6207557c2"}
+{"fila":"fila.auditoria","estado":"confirmado","eventoId":"1655a3b5-cb35-4e6a-8773-6fe6207557c2"}
+{"fila":"fila.vitrine","estado":"confirmado","eventoId":"1655a3b5-cb35-4e6a-8773-6fe6207557c2"}
+{"metodo":"POST","caminho":"/produtos/1/movimentar","status":200,"duracaoMs":364}
+{"fila":"fila.compras","estado":"confirmado","eventoId":"dffa42cd-01db-4fbd-b6bb-1e48eb8f6252"}
+{"fila":"fila.auditoria","estado":"confirmado","eventoId":"dffa42cd-01db-4fbd-b6bb-1e48eb8f6252"}
+{"fila":"fila.vitrine","estado":"confirmado","eventoId":"dffa42cd-01db-4fbd-b6bb-1e48eb8f6252"}
+{"fila":"fila.vitrine","estado":"confirmado","eventoId":"ae92b279-6d0f-49b5-975d-859f81a22cf7"}
+{"fila":"fila.compras","estado":"confirmado","eventoId":"ae92b279-6d0f-49b5-975d-859f81a22cf7"}
+{"fila":"fila.auditoria","estado":"confirmado","eventoId":"ae92b279-6d0f-49b5-975d-859f81a22cf7"}
+{"metodo":"POST","caminho":"/produtos/1/movimentar","status":409,"duracaoMs":279}
+{"resultado":"APROVADO","produtoId":1,"auditoriaSemDuplicatas":true,"comprasSemDuplicatas":true,"vitrineZero":false,"vitrineReposicao":true,"saldoFinal":10}

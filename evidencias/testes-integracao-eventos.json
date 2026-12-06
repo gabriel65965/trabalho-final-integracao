@@ -1,0 +1,51 @@
+{
+  "data": "2026-11-30T03:08:13.272Z",
+  "verificacoes": [
+    {
+      "nome": "Pedido e baixa conferidos pelo monitor",
+      "resultado": "OK",
+      "pedido": "6e616296-7efd-4ac4-a835-c1cea50640a5",
+      "situacao": "OK"
+    },
+    {
+      "nome": "BOLA/IDOR: monitor não mostra pedido alheio",
+      "resultado": "OK",
+      "status": 404
+    },
+    {
+      "nome": "Recusa notificada ao monitor",
+      "resultado": "OK",
+      "situacao": "RECUSADO"
+    },
+    {
+      "nome": "Estoque desligado: pedido não é aceito",
+      "resultado": "OK",
+      "status": 503
+    },
+    {
+      "nome": "Estoque religado: mesma chave conclui o pedido",
+      "resultado": "OK",
+      "situacao": "OK"
+    },
+    {
+      "nome": "Monitor desligado: a compra funciona e a fila retém os eventos",
+      "resultado": "OK",
+      "fila_monitor": 3
+    },
+    {
+      "nome": "Monitor religado: nenhum evento perdido",
+      "resultado": "OK",
+      "situacao": "OK"
+    },
+    {
+      "nome": "Resumo do monitor",
+      "resultado": "OK",
+      "OK": 3,
+      "RECUSADO": 1,
+      "PENDENTE": 0,
+      "AGUARDANDO": 0,
+      "DIVERGENTE": 0
+    }
+  ],
+  "resultado": "APROVADO"
+}

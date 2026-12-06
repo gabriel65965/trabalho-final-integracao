@@ -1,0 +1,12 @@
+{
+  "name": "gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=24.7.0" },
+  "scripts": {
+    "start": "node server.js",
+    "migrar": "node admin.js migrar",
+    "test": "node --test test/*.test.js"
+  }
+}

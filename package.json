@@ -1,0 +1,19 @@
+{
+  "name": "trabalho-final-integracao",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Orquestra os microsserviços; cada serviço tem as próprias dependências",
+  "engines": { "node": ">=24.7.0" },
+  "scripts": {
+    "instalar": "npm ci --prefix servico-estoque && npm ci --prefix servico-pedidos && npm ci --prefix servico-monitor",
+    "chaves": "node scripts/gerar-chaves.js",
+    "admin": "node front/admin.js",
+    "trabalho": "node scripts/iniciar-trabalho.js",
+    "trabalho:rest": "node scripts/iniciar-trabalho.js --rest",
+    "demo:api": "node scripts/demonstrar-api.js",
+    "demo:eventos": "node scripts/demonstrar-eventos.js",
+    "test": "npm test --prefix servico-estoque && npm test --prefix servico-pedidos && npm test --prefix servico-monitor && npm test --prefix front && node --test test/*.test.js",
+    "test:mutacao": "node scripts/testar-mutacoes.js",
+    "test:sql": "node scripts/testar-sql.js"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "servico-estoque",
+  "version": "2.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "index.js",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test test/*.test.js",
+    "worker:auditoria": "node workers/auditoria.js",
+    "worker:compras": "node workers/compras.js",
+    "worker:vitrine": "node workers/vitrine.js",
+    "demo": "node scripts/demonstrar.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.2",
+    "amqplib": "^0.10.9",
+    "dotenv": "^18.0.4",
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,19 @@
+RESULTADOS DA VERIFICACAO EM 28/11/2026
+
+12 testes locais aprovados: HTTP e SQLite reais, com duble apenas para os servicos externos.
+12 verificacoes aprovadas com os dois processos e o Supabase real.
+Colecao Postman executada com Newman: 12 requisicoes e 22 assercoes, sem falhas.
+
+Demonstrado: cadastro, consulta de catalogo, consulta individual, pedido confirmado,
+baixa automatica, repeticao segura, saldo insuficiente, validacao, concorrencia,
+persistencia apos reinicio e indisponibilidade da API.
+
+Os testes locais tambem cobrem perda de resposta seguida de reinicio, confirmacao
+invalida e duas chamadas simultaneas com a mesma chave.
+
+Arquivos de evidencia:
+- testes-locais.txt
+- testes-integracao-api.json
+- postman-trabalho-final.json
+
+O artigo foi adiado pelo usuario e nao faz parte desta entrega.

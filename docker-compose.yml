@@ -1,0 +1,104 @@
+name: entrega-estoque-eventos
+
+# Só o gateway fica exposto, e apenas neste computador. Os serviços conversam pela rede interna.
+x-protegido: &protegido
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  depends_on:
+    rabbitmq:
+      condition: service_healthy
+
+x-estoque: &estoque
+  <<: *protegido
+  build: ./servico-estoque
+  env_file:
+    - path: ./servico-estoque/.env
+      required: false
+  environment:
+    RABBITMQ_URL: amqp://estoque:${RABBITMQ_SENHA_LOCAL:-estoque_local}@rabbitmq:5672
+    HOST: 0.0.0.0
+    PORTA: "3000"
+
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq-estoque
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: estoque
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_SENHA_LOCAL:-estoque_local}
+    volumes:
+      - rabbitmq_dados:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  estoque:
+    <<: *estoque
+  worker-auditoria:
+    <<: *estoque
+    command: ["node", "workers/auditoria.js"]
+  worker-compras:
+    <<: *estoque
+    command: ["node", "workers/compras.js"]
+  worker-vitrine:
+    <<: *estoque
+    command: ["node", "workers/vitrine.js"]
+
+  pedidos:
+    <<: *protegido
+    build: ./servico-pedidos
+    env_file:
+      - path: ./servico-pedidos/.env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORTA_PEDIDOS: "3001"
+      ESTOQUE_API_URL: http://estoque:3000
+      RABBITMQ_URL: amqp://estoque:${RABBITMQ_SENHA_LOCAL:-estoque_local}@rabbitmq:5672
+    volumes:
+      - pedidos_dados:/app/dados
+
+  monitor:
+    <<: *protegido
+    build: ./servico-monitor
+    env_file:
+      - path: ./servico-monitor/.env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORTA_MONITOR: "3002"
+      RABBITMQ_URL: amqp://estoque:${RABBITMQ_SENHA_LOCAL:-estoque_local}@rabbitmq:5672
+    volumes:
+      - monitor_dados:/app/dados
+
+  gateway:
+    <<: *protegido
+    build: ./front
+    env_file:
+      - path: ./front/.env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORTA_FRONT: "3003"
+      ESTOQUE_API_URL: http://estoque:3000
+      PEDIDOS_API_URL: http://pedidos:3001
+      MONITOR_API_URL: http://monitor:3002
+    ports:
+      - "127.0.0.1:3003:3003"
+    volumes:
+      - gateway_dados:/app/dados
+
+volumes:
+  rabbitmq_dados:
+  pedidos_dados:
+  monitor_dados:
+  gateway_dados:

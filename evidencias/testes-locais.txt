@@ -1,0 +1,88 @@
+
+> estoque-eventos@1.0.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: consulta individual retorna produto, 404 ausente e 400 para ID inválido
+ok 1 - consulta individual retorna produto, 404 ausente e 400 para ID inválido
+  ---
+  duration_ms: 1.0998
+  type: 'test'
+  ...
+# Subtest: repetir movimentação com a mesma chave não desconta o estoque novamente
+ok 2 - repetir movimentação com a mesma chave não desconta o estoque novamente
+  ---
+  duration_ms: 1.1101
+  type: 'test'
+  ...
+# Subtest: chave inválida e quantidade fracionária são recusadas antes de movimentar
+ok 3 - chave inválida e quantidade fracionária são recusadas antes de movimentar
+  ---
+  duration_ms: 0.1746
+  type: 'test'
+  ...
+# (node:101736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pedido consulta a API e confirma com total correto e uma única baixa
+ok 4 - pedido consulta a API e confirma com total correto e uma única baixa
+  ---
+  duration_ms: 141.3491
+  type: 'test'
+  ...
+# Subtest: saldo insuficiente e produto inexistente não confirmam pedidos
+ok 5 - saldo insuficiente e produto inexistente não confirmam pedidos
+  ---
+  duration_ms: 27.742
+  type: 'test'
+  ...
+# Subtest: dados inválidos são recusados e não geram pedidos
+ok 6 - dados inválidos são recusados e não geram pedidos
+  ---
+  duration_ms: 51.255
+  type: 'test'
+  ...
+# Subtest: resposta perdida permite repetir o pedido mesmo com saldo já zerado
+ok 7 - resposta perdida permite repetir o pedido mesmo com saldo já zerado
+  ---
+  duration_ms: 31.0932
+  type: 'test'
+  ...
+# Subtest: API indisponível mantém pedido pendente e recupera sem novo pedido
+ok 8 - API indisponível mantém pedido pendente e recupera sem novo pedido
+  ---
+  duration_ms: 32.6102
+  type: 'test'
+  ...
+# Subtest: pedidos persistem após fechar e reabrir o serviço
+ok 9 - pedidos persistem após fechar e reabrir o serviço
+  ---
+  duration_ms: 29.9818
+  type: 'test'
+  ...
+# Subtest: resposta perdida seguida de reinício retoma sem segunda baixa
+ok 10 - resposta perdida seguida de reinício retoma sem segunda baixa
+  ---
+  duration_ms: 33.0741
+  type: 'test'
+  ...
+# Subtest: HTTP 200 com confirmação inválida deixa pedido pendente e permite recuperar
+ok 11 - HTTP 200 com confirmação inválida deixa pedido pendente e permite recuperar
+  ---
+  duration_ms: 76.9694
+  type: 'test'
+  ...
+# Subtest: duas chamadas simultâneas do mesmo pedido produzem somente uma baixa
+ok 12 - duas chamadas simultâneas do mesmo pedido produzem somente uma baixa
+  ---
+  duration_ms: 43.8505
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 805.9522

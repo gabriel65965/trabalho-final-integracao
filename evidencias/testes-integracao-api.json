@@ -1,0 +1,104 @@
+{
+  "data": "2026-11-30T00:00:43.641Z",
+  "verificacoes": [
+    {
+      "nome": "Anônimo é recusado",
+      "resultado": "OK",
+      "status": 401
+    },
+    {
+      "nome": "Cliente não cadastra produto",
+      "resultado": "OK",
+      "status": 403
+    },
+    {
+      "nome": "RF01 cadastro de produto",
+      "resultado": "OK",
+      "status": 201,
+      "produto": "1ed66bbf-2f9b-4149-8701-bb07e3e31585",
+      "saldo": 5
+    },
+    {
+      "nome": "RF02 consulta de produtos",
+      "resultado": "OK",
+      "status": 200,
+      "produto_encontrado": true
+    },
+    {
+      "nome": "RF03 consulta individual de estoque",
+      "resultado": "OK",
+      "status": 200,
+      "saldo": 5
+    },
+    {
+      "nome": "RF04 e RF05 pedido confirmado com baixa automática",
+      "resultado": "OK",
+      "status": 201,
+      "pedido": "cff10ab7-fac6-443b-8b8c-e100ac08a8f0",
+      "total_centavos": 2500,
+      "saldo": 3
+    },
+    {
+      "nome": "Repetição sem baixa duplicada",
+      "resultado": "OK",
+      "status": 200,
+      "saldo": 3
+    },
+    {
+      "nome": "BOLA/IDOR: pedido alheio responde igual a inexistente",
+      "resultado": "OK",
+      "status": 404
+    },
+    {
+      "nome": "BOLA/IDOR: listagem não mostra pedidos alheios",
+      "resultado": "OK",
+      "pedidos": 0
+    },
+    {
+      "nome": "Admin consulta pedido de cliente",
+      "resultado": "OK",
+      "status": 200
+    },
+    {
+      "nome": "CSRF: outra origem é recusada",
+      "resultado": "OK",
+      "status": 403,
+      "saldo": 3
+    },
+    {
+      "nome": "Recusa por estoque insuficiente",
+      "resultado": "OK",
+      "status": 409
+    },
+    {
+      "nome": "Validação de quantidade",
+      "resultado": "OK",
+      "status": 400
+    },
+    {
+      "nome": "Pedidos concorrentes preservam saldo",
+      "resultado": "OK",
+      "respostas": [
+        201,
+        409
+      ],
+      "saldo": 1
+    },
+    {
+      "nome": "Persistência após reinício de Pedidos",
+      "resultado": "OK",
+      "status": 200
+    },
+    {
+      "nome": "Estoque desligado não confirma pedido",
+      "resultado": "OK",
+      "status": 503
+    },
+    {
+      "nome": "Logout invalida a sessão no servidor",
+      "resultado": "OK",
+      "status": 401
+    }
+  ],
+  "resultado": "APROVADO"
+}

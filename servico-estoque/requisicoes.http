@@ -1,0 +1,35 @@
+@base = http://localhost:3000
+@produtoId = 1
+
+### Cadastrar produto de demonstração e substituir produtoId pelo ID recebido
+POST {{base}}/produtos
+Content-Type: application/json
+
+{"nome":"Teclado de demonstração","preco":120,"estoque":6,"estoque_minimo":5}
+
+### Primeira venda, saldo 6 para 4
+POST {{base}}/produtos/{{produtoId}}/movimentar
+Content-Type: application/json
+
+{"tipo":"SAIDA","quantidade":2}
+
+### Segunda venda, saldo 4 para 3
+POST {{base}}/produtos/{{produtoId}}/movimentar
+Content-Type: application/json
+
+{"tipo":"SAIDA","quantidade":1}
+
+### Zerar o saldo e aguardar o worker da vitrine
+POST {{base}}/produtos/{{produtoId}}/movimentar
+Content-Type: application/json
+
+{"tipo":"SAIDA","quantidade":3}
+
+### Repor e aguardar a vitrine reativar
+POST {{base}}/produtos/{{produtoId}}/movimentar
+Content-Type: application/json
+
+{"tipo":"ENTRADA","quantidade":10}
+
+### Consultar os produtos
+GET {{base}}/produtos
